@@ -1,20 +1,27 @@
+Define environment variables:
+```
+export OPENWRT_PATH=$HOME/SDK/openwrt
+export HYPERMODEM_PATH=$HOME/hypermodem-packages
+export OUTPUT_PATH=/tmp/images
+```
+
 Download the SDK and packages:
 ```
-git clone https://git.openwrt.org/openwrt/openwrt.git $HOME/SDK/openwrt
-git clone https://github.com/popura-network/hypermodem-packages.git $HOME/hypermodem-packages
-ln -s $HOME/hypermodem-packages/profiles $HOME/SDK/openwrt/profiles
+git clone https://git.openwrt.org/openwrt/openwrt.git $OPENWRT_PATH
+git clone https://github.com/popura-network/hypermodem-packages.git $HYPERMODEM_PATH
+ln -s $HYPERMODEM_PATH/profiles $OPENWRT_PATH/profiles
 ```
 
 Checkout to the latest stable version, i.e.:
 ```
-cd $HOME/SDK/openwrt
+cd $OPENWRT_PATH
 git checkout v19.07.3
 ```
 
 Create the feeds.conf file:
 ```
-cp feeds.conf.default feeds.conf 
-echo "src-link hypermodem $HOME/hypermodem-packages" >> feeds.conf
+cp $OPENWRT_PATH/feeds.conf.default $OPENWRT_PATH/feeds.conf 
+echo "src-link hypermodem $HYPERMODEM_PATH" >> $OPENWRT_PATH/feeds.conf
 ```
 
 Create the pirate_builder.sh script:
@@ -31,27 +38,27 @@ for conf in `ls profiles/*.config`; do
 	make -j5
 done
 
-mkdir -p /tmp/images
-# COPY images to /tmp/images
+mkdir -p $OUTPUT_PATH
+# COPY images to $OUTPUT_PATH
 
 # rpi
 for fname in `find bin/targets -name *ext4-factory.img.gz`; do
-	cp $fname /tmp/images
+	cp $fname $OUTPUT_PATH
 done
 
 # allwinner A20/A3X
 for fname in `find bin/targets -name *ext4-sdcard.img.gz`; do
-	cp $fname /tmp/images
+	cp $fname $OUTPUT_PATH
 done
 
 # x86
-cp bin/targets/x86/generic/openwrt-x86-generic-combined-ext4.img.gz /tmp/images
+cp bin/targets/x86/generic/openwrt-x86-generic-combined-ext4.img.gz $OUTPUT_PATH
 
-cd /tmp/images
+cd $OUTPUT_PATH
 
 sha256sum *.img.gz > sha256sums.txt
 
 cat sha256sums.txt
 ```
 
-Run the pirate_builder.sh script. Compiled images will be copied to the /tmp/images directory.
+Run the pirate_builder.sh script. Compiled images will be copied to the $OUTPUT_PATH directory.
