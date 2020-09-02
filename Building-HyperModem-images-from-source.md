@@ -1,6 +1,6 @@
 Define environment variables:
 ```
-export OPENWRT_PATH=$HOME/SDK/openwrt
+export OPENWRT_PATH=$HOME/openwrt
 export HYPERMODEM_PATH=$HOME/hypermodem-packages
 export OUTPUT_PATH=/tmp/images
 ```
