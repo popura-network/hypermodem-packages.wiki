@@ -2,7 +2,7 @@ Prepare SDK:
 ```
 git clone https://git.openwrt.org/openwrt/openwrt.git $HOME/SDK/openwrt
 git clone https://github.com/popura-network/hypermodem-packages.git $HOME/hypermodem-packages
-ln -s $HOME/hypermodem-packages/profiles $HOME/openwrt/profiles
+ln -s $HOME/hypermodem-packages/profiles $HOME/SDK/openwrt/profiles
 ```
 
 Checkout to the latest stable version, i.e.:
