@@ -9,7 +9,6 @@ Download the SDK and packages:
 ```
 git clone https://git.openwrt.org/openwrt/openwrt.git $OPENWRT_PATH
 git clone https://github.com/popura-network/hypermodem-packages.git $HYPERMODEM_PATH
-ln -s $HYPERMODEM_PATH/profiles $OPENWRT_PATH/profiles
 ```
 
 Checkout to the latest stable version, i.e.:
@@ -31,7 +30,7 @@ Create the pirate_builder.sh script:
 ./scripts/feeds update -a
 ./scripts/feeds install -a
 
-for conf in `ls profiles/*.config`; do
+for conf in `ls $HYPERMODEM_PATH/profiles/*.config`; do
 	cp $conf .config
 	make defconfig
 	make download
