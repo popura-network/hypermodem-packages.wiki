@@ -1,4 +1,4 @@
-Prepare SDK:
+Download the SDK and packages:
 ```
 git clone https://git.openwrt.org/openwrt/openwrt.git $HOME/SDK/openwrt
 git clone https://github.com/popura-network/hypermodem-packages.git $HOME/hypermodem-packages
@@ -11,13 +11,13 @@ cd $HOME/SDK/openwrt
 git checkout v19.07.3
 ```
 
-Prepare feeds.conf:
+Create the feeds.conf file:
 ```
 cp feeds.conf.default feeds.conf 
 echo "src-link hypermodem $HOME/hypermodem-packages" >> feeds.conf
 ```
 
-pirate_builder.sh script:
+Create the pirate_builder.sh script:
 ```
 #!/bin/bash
 
@@ -53,3 +53,5 @@ sha256sum *.img.gz > sha256sums.txt
 
 cat sha256sums.txt
 ```
+
+Run the pirate_builder.sh script. Compiled images will be copied to the /tmp/images directory.
