@@ -23,7 +23,7 @@ cp $OPENWRT_PATH/feeds.conf.default $OPENWRT_PATH/feeds.conf
 echo "src-link hypermodem $HYPERMODEM_PATH" >> $OPENWRT_PATH/feeds.conf
 ```
 
-Create the `$OPENWRT_PATH/pirate_builder.sh` script:
+Create the `$OPENWRT_PATH/hyper_builder.sh` script:
 ```
 #!/bin/bash
 
@@ -60,4 +60,4 @@ sha256sum *.img.gz > sha256sums.txt
 cat sha256sums.txt
 ```
 
-Run the pirate_builder.sh script. Compiled images will be copied to the $OUTPUT_PATH directory.
+Run the hyper_builder.sh script. Compiled images will be copied to the $OUTPUT_PATH directory.
