@@ -1,5 +1,10 @@
-pirate_builder.sh script
+Prepare feeds.conf:
+```
+cp feeds.conf.default feeds.conf 
+echo "src-link hypermodem $HOME/hypermodem-packages" >> feeds.conf
+```
 
+pirate_builder.sh script:
 ```
 #!/bin/bash
 
