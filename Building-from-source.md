@@ -23,7 +23,7 @@ cp $OPENWRT_PATH/feeds.conf.default $OPENWRT_PATH/feeds.conf
 echo "src-link hypermodem $HYPERMODEM_PATH" >> $OPENWRT_PATH/feeds.conf
 ```
 
-Create the pirate_builder.sh script:
+Create the `$OPENWRT_PATH/pirate_builder.sh` script:
 ```
 #!/bin/bash
 
